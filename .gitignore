@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local data and generated files
+db.sqlite3
+general.log
+static/
+media/
+celerybeat-schedule*
+locustfiles/ids.json
+.pytest_cache/
+
+# Secrets and editor files
+.env
+.vscode/
+.idea/
+.DS_Store

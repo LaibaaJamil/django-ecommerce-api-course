@@ -1,0 +1,27 @@
+# Everything you need for ALL the lessons (tested with Python 3.12)
+Django==5.2.20
+djangorestframework==3.18.3
+drf-nested-routers==0.96.0
+django-filter==26.2
+djoser==2.3.5
+djangorestframework-simplejwt==5.5.1
+django-templated-mail==1.1.1
+Pillow==13.0.0
+whitenoise==6.12.0
+requests==2.34.2
+
+# Background tasks and cache (Redis is optional, see the lessons)
+celery[redis]==5.7.0
+django-redis==7.0.0
+
+# Developer tools
+django-debug-toolbar==9.0.0
+django-silk==5.6.0
+locust==2.48.0
+flower==2.2.0
+waitress==3.0.2
+
+# Automated tests
+pytest==9.2.0
+pytest-django==4.14.0
+model-bakery==1.25.1

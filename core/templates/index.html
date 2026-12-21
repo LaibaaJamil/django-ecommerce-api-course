@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Storefront</title>
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+    <div class="box">
+        <h1>Welcome to Storefront</h1>
+        <p>A practice online-store API built with Django. It is running!</p>
+        <ul>
+            <li><a href="/store/">Store API (start here)</a></li>
+            <li><a href="/store/products/">Products</a></li>
+            <li><a href="/store/collections/">Collections</a></li>
+            <li><a href="/admin/">Admin panel</a></li>
+        </ul>
+    </div>
+</body>
+</html>
