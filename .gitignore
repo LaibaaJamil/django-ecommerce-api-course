@@ -8,6 +8,12 @@ venv/
 db.sqlite3
 general.log
 static/
+# Keep source storefront assets tracked; ignore other static/generated files.
+!core/static/
+!core/static/core/
+core/static/core/*
+!core/static/core/styles.css
+!core/static/core/storefront.js
 media/
 celerybeat-schedule*
 locustfiles/ids.json

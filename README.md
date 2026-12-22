@@ -29,9 +29,21 @@ a real project work on your own computer.
 | 11 | [Fixing common errors](docs/11-troubleshooting.md) | get unstuck fast |
 
 Also see [how the code grows](docs/02b-how-the-code-grows.md): the same API written in 6 stages, from simple functions to ViewSets.
+See [the system architecture](docs/12-system-architecture.md) for the application boundaries, data model, API map, storefront design, and scale-up plan.
 
-**Live demo:** _add your link here after Lesson 10_
+**Live demo:** https://laibajamil.pythonanywhere.com/
 
+### Try it live (no installation needed)
+- [Product list](https://laibajamil.pythonanywhere.com/store/products/)
+- [Search for rice](https://laibajamil.pythonanywhere.com/store/products/?search=rice)
+- [Collections](https://laibajamil.pythonanywhere.com/store/collections/)
+
+```powershell
+Invoke-RestMethod -Method Post -Uri https://laibajamil.pythonanywhere.com/auth/users/ -ContentType "application/json" -Body '{"username":"visitor1","password":"Use-a-strong-pass-77","email":"visitor1@example.com"}'
+```
+
+This is a free practice server, so it may be slow to wake up. Reading is open to everyone.
+To try the logged-in parts, create your own account (PowerShell):
 ---
 
 ## Quick start (about 10 minutes)

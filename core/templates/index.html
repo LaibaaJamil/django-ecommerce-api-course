@@ -4,19 +4,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Storefront</title>
-    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+    <meta name="theme-color" content="#f7f7f3">
+    <meta name="description" content="Browse groceries, beauty, stationery and pet essentials.">
+    <title>Storefront | Everyday essentials</title>
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=6">
+    <script src="{% static 'core/storefront.js' %}?v=5" defer></script>
 </head>
 <body>
-    <div class="box">
-        <h1>Welcome to Storefront</h1>
-        <p>A practice online-store API built with Django. It is running!</p>
-        <ul>
-            <li><a href="/store/">Store API (start here)</a></li>
-            <li><a href="/store/products/">Products</a></li>
-            <li><a href="/store/collections/">Collections</a></li>
-            <li><a href="/admin/">Admin panel</a></li>
-        </ul>
-    </div>
+    <a class="skip-link" href="#main">Skip to products</a>
+    <div class="utility-bar">Groceries <span aria-hidden="true">·</span> Beauty <span aria-hidden="true">·</span> Stationery <span aria-hidden="true">·</span> Pet supplies</div>
+    <header class="site-header">
+        <a class="wordmark" href="/" aria-label="Storefront home">storefront<span>.</span></a>
+        <form class="search-form" id="search-form" role="search">
+            <label class="sr-only" for="search">Search products</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="search" name="search" type="search" placeholder="Search products" autocomplete="off">
+            <kbd>/</kbd>
+        </form>
+        <nav class="header-actions" aria-label="Account and bag">
+            <button class="text-button" id="account-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"></path></svg>
+                <span id="account-label">Sign in</span>
+            </button>
+            <button class="bag-button" id="bag-button" type="button" aria-label="Open shopping bag, 0 items">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+                <span>Bag</span><span class="bag-count" id="bag-count">0</span>
+            </button>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">THE STOREFRONT CATALOGUE</p>
+                <h1 id="hero-title">Everyday<br>essentials.</h1>
+                <p class="hero-description">Browse groceries, beauty, stationery and pet supplies. Find what you need and add it to your bag.</p>
+                <a class="primary-link" href="#shop">Shop all products <span aria-hidden="true">↓</span></a>
+            </div>
+            <section class="departments" id="departments" aria-labelledby="departments-title">
+                <div class="departments-heading">
+                    <h2 id="departments-title">Shop by department</h2>
+                    <span>Browse categories</span>
+                </div>
+                <div class="department-grid" id="featured-collections" aria-live="polite">
+                    <span class="department-loading">Loading categories…</span>
+                </div>
+            </section>
+        </section>
+        <section class="shop-section" id="shop" aria-labelledby="shop-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BROWSE THE CATALOGUE</p>
+                    <h2 id="shop-title">All products</h2>
+                </div>
+                <label class="sort-control" for="sort">Sort by
+                    <select id="sort">
+                        <option value="">Default order</option>
+                        <option value="unit_price">Price: low to high</option>
+                        <option value="-unit_price">Price: high to low</option>
+                    </select>
+                </label>
+            </div>
+            <div class="shop-toolbar">
+                <div class="category-list" id="categories" aria-label="Filter by collection">
+                    <button class="category-chip is-active" type="button" data-collection="">All products <span id="all-count"></span></button>
+                </div>
+                <p class="result-count" id="result-count" aria-live="polite"></p>
+            </div>
+            <div class="product-grid" id="product-grid" aria-live="polite" aria-busy="true">
+                <div class="loading-card"><span class="loader"></span><span>Loading products…</span></div>
+            </div>
+            <div class="load-more-wrap"><button class="secondary-button" id="load-more" type="button" hidden>Load more</button></div>
+            <div class="api-note" id="api-note" hidden></div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <a class="wordmark" href="/" aria-label="Storefront home">storefront<span>.</span></a>
+        <p>Everyday essentials, in one place.</p>
+        <nav aria-label="Footer"><a href="#shop">Shop all products</a><a href="#departments">Departments</a></nav>
+        <span class="copyright">© 2026 Storefront</span>
+    </footer>
+    <dialog class="modal" id="auth-modal" aria-labelledby="auth-title">
+        <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close dialog">×</button></form>
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h2 id="auth-title">Sign in</h2>
+        <p class="modal-intro" id="auth-description">Sign in to continue to checkout.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Account action">
+            <button class="auth-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="auth-form" data-mode="login">Sign in</button>
+            <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="auth-form" data-mode="register">Create account</button>
+        </div>
+        <form id="auth-form" class="auth-form">
+            <div class="name-fields" id="name-fields" hidden>
+                <label>First name<input name="first_name" autocomplete="given-name"></label>
+                <label>Last name<input name="last_name" autocomplete="family-name"></label>
+            </div>
+            <label id="identity-label" for="identity">Email or username<input id="identity" name="identity" type="text" autocomplete="username" required></label>
+            <label id="email-field" for="auth-email" hidden>Email address<input id="auth-email" name="email" type="email" autocomplete="email"></label>
+            <label id="username-field" hidden>Username<input name="username" autocomplete="username"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+            <p class="form-error" id="auth-error" role="alert" hidden></p>
+            <button class="primary-button auth-submit" id="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+    </dialog>
+    <dialog class="modal bag-modal" id="bag-modal" aria-labelledby="bag-title">
+        <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close shopping bag">×</button></form>
+        <p class="eyebrow">SHOPPING BAG</p>
+        <h2 id="bag-title">Your bag</h2>
+        <div id="bag-items" class="bag-items"></div>
+        <div class="bag-summary"><span>Subtotal</span><strong id="bag-subtotal">$0.00</strong></div>
+        <p class="bag-disclaimer">Shipping and taxes calculated at checkout.</p>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <button class="primary-button checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
