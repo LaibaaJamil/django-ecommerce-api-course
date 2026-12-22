@@ -90,7 +90,8 @@ python manage.py runserver
 
 **5. Open** <http://127.0.0.1:8000/> in your browser. You should see the home page. Then try:
 - <http://127.0.0.1:8000/store/products/>: the product list
-- <http://127.0.0.1:8000/admin/>: the admin panel (use the account from step 4)
+- <http://127.0.0.1:8000/admin/>: the admin panel
+  
 
 Press **Ctrl+C** in the terminal to stop the website.
 
